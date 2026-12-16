@@ -12,3 +12,8 @@ dependencies = [
     "langchain-openai>=1.8.10",
     "python-dotenv>=1.2.4",
 ]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.17.7",
+]
