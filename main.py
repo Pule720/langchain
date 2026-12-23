@@ -7,11 +7,29 @@ from langchain_tavily import TavilySearch
 
 
 load_dotenv()
+tavily_search = TavilySearch()
+# defining some tools
+
+@tool
+def search_object(query: str) -> str:
+    """
+    This method is for searching the weather
+
+    Args:
+        query: the searchable query
+
+    Return:
+        Result: the result of the search
+    """
+    result = tavily_search.invoke(query)
+
+    return result
 
 
 llm = ChatGoogleGenerativeAI(model='gemini-3.5-flash-lite')
-agent = create_agent(model=llm, tools=[TavilySearch()])
-response = agent.invoke({'messages': [HumanMessage('Give me top 3 AI Engineering jobs in Joburg')]})
+agent = create_agent(model=llm, tools=[search_object])
+search = input("Enter what you'd like to search: ")
+response = agent.invoke({'messages': [HumanMessage(search)]})
 
 def main():
     print('Hello World')
